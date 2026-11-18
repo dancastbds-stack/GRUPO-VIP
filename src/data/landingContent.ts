@@ -119,7 +119,7 @@ export const PRODUCT_CATEGORIES: CategoryItem[] = [
   {
     id: 'acabamentos-em-geral',
     title: 'Acabamentos em geral',
-    subtitle: 'Perfis, ferragens, argamassas e detalhes finais da obra',
+    subtitle: 'Perfis, argamassas, rodapés e detalhes finais da obra',
     imageSrc: catAcabamentosImg,
     imageAlt: 'Conjunto de perfis de acabamento, maçaneta preta fosca, luminária de embutir e interruptor',
   },

@@ -23,5 +23,5 @@ export const BRAND_INFO = {
   instagramUrl: 'https://www.instagram.com/viacasamg/',
   logoSrc: '/assets/aistudio/Logo_png_0dcb8dca.png',
   aboutSummary:
-    'Com tradição consolidada no Centro-Oeste Mineiro, a Via Casa reúne em Nova Serrana um portfólio completo para cada etapa da sua obra — de pisos, porcelanatos e revestimentos a tintas, hidráulica, elétrica, ferragens, ferramentas e acabamentos em geral.',
+    'Com tradição consolidada no Centro-Oeste Mineiro, a Via Casa reúne em Nova Serrana um portfólio completo para cada etapa da sua obra — de pisos, porcelanatos e revestimentos a tintas, louças sanitárias, metais, cubas e acabamentos em geral.',
 } as const;
