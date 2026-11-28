@@ -5,6 +5,16 @@
 export const WHATSAPP_GROUP_LINK =
   'https://chat.whatsapp.com/D7kLpzb3rpSKjNKFrXP3io?s=sw&p=i&iam=2';
 
+/**
+ * Official tracking IDs (leave empty until provided by Meta Events Manager / GA4).
+ * Can be set via environment variables (VITE_META_PIXEL_ID / VITE_GA4_MEASUREMENT_ID)
+ * or directly here when deploying.
+ */
+export const META_PIXEL_ID: string =
+  import.meta.env.VITE_META_PIXEL_ID?.trim() || '1872606213869484';
+export const GA4_MEASUREMENT_ID: string =
+  import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim() ?? '';
+
 export const BRAND_INFO = {
   storeName: 'Via Casa – O Centro da Construção',
   legalName: 'Centro da Construção Ltda.',

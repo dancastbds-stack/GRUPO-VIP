@@ -2,9 +2,10 @@
  * Conversion tracking preparation for Google Analytics 4 (GA4) and Meta Pixel.
  *
  * Leave IDs empty until official production measurement IDs are configured via
- * VITE_GA4_MEASUREMENT_ID and VITE_META_PIXEL_ID environment variables.
+ * VITE_GA4_MEASUREMENT_ID / VITE_META_PIXEL_ID or src/config/vipConfig.ts.
  * No dummy or hardcoded tracking scripts are injected when IDs are absent.
  */
+import { GA4_MEASUREMENT_ID, META_PIXEL_ID } from '../config/vipConfig';
 
 export type VipClickSource =
   | 'hero_primary_cta'
@@ -20,20 +21,23 @@ export interface TrackingConfig {
 }
 
 export const TRACKING_CONFIG: TrackingConfig = {
-  ga4MeasurementId: import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim() ?? '',
-  metaPixelId: import.meta.env.VITE_META_PIXEL_ID?.trim() ?? '',
+  ga4MeasurementId: GA4_MEASUREMENT_ID.trim(),
+  metaPixelId: META_PIXEL_ID.trim(),
+};
+
+type FbqFunction = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  push?: (...args: unknown[]) => void;
+  queue?: unknown[];
+  loaded?: boolean;
+  version?: string;
 };
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    fbq?: ((...args: unknown[]) => void) & {
-      callMethod?: (...args: unknown[]) => void;
-      queue?: unknown[];
-      loaded?: boolean;
-      version?: string;
-    };
+    fbq?: FbqFunction;
     _fbq?: unknown;
   }
 }
@@ -65,16 +69,17 @@ export function initTracking(): void {
 
   if (metaPixelId) {
     if (!window.fbq) {
-      const fbqFn: NonNullable<Window['fbq']> = function (...args: unknown[]) {
+      const fbqFn: FbqFunction = function (...args: unknown[]) {
         if (fbqFn.callMethod) {
           fbqFn.callMethod(...args);
         } else {
           fbqFn.queue?.push(args);
         }
       };
-      fbqFn.queue = [];
+      fbqFn.push = fbqFn;
       fbqFn.loaded = true;
       fbqFn.version = '2.0';
+      fbqFn.queue = [];
       window.fbq = fbqFn;
       window._fbq = fbqFn;
 
